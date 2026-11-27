@@ -1,5 +1,0 @@
-pyproject.toml
-src/revenue_leakage.egg-info/PKG-INFO
-src/revenue_leakage.egg-info/SOURCES.txt
-src/revenue_leakage.egg-info/dependency_links.txt
-src/revenue_leakage.egg-info/top_level.txt
