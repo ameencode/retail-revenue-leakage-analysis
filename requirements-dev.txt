@@ -2,3 +2,6 @@
 sqlfluff
 ruff
 -e .
+ipykernel
+plotly
+nbformat

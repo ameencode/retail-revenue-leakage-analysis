@@ -6,7 +6,7 @@
 
 ## 1. Client context
 
-For this case study, the client is a UK-based online retailer of giftware and homeware that sells to both wholesale buyers and individual consumers in [N] countries. Between December 2009 and December 2011 it processed about 1 million invoice lines and generated £[X] in gross revenue.
+For this case study, the client is a UK-based online retailer of giftware and homeware that sells to both wholesale buyers and individual consumers in 42 countries. Between December 2009 and December 2011 it processed about 1 million invoice lines and generated £19.7 million in gross revenue.
 
 The analysis is built as a **reusable revenue-leakage engine**: any retailer whose transaction data can be mapped to a standard schema can run the same pipeline. The UK retailer is the client. 
 
