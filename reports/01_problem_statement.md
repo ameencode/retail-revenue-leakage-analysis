@@ -1,6 +1,6 @@
 # Problem Statement: Retail Revenue Leakage Analysis
 
-*Status: draft v1, November 2026*
+*Status: draft v2, November 2026*
 
 ---
 
@@ -8,7 +8,7 @@
 
 For this case study, the client is a UK-based online retailer of giftware and homeware that sells to both wholesale buyers and individual consumers in [N] countries. Between December 2009 and December 2011 it processed about 1 million invoice lines and generated £[X] in gross revenue.
 
-The analysis is built as a **reusable revenue-leakage engine**: any retailer whose transaction data can be mapped to a standard schema can run the same pipeline. The UK retailer is the first client. A separate **Saudi market module** uses SAMA point-of-sale and GASTAT CPI data to measure how Saudi consumer spending responded when VAT rose from 5% to 15% in July 2020, so the engine's pricing recommendations can be adapted for retailers in KSA.
+The analysis is built as a **reusable revenue-leakage engine**: any retailer whose transaction data can be mapped to a standard schema can run the same pipeline. The UK retailer is the client. 
 
 ---
 
@@ -16,7 +16,7 @@ The analysis is built as a **reusable revenue-leakage engine**: any retailer who
 
 **Situation:** The client sells high volumes to a mix of wholesale and retail customers, and headline revenue looks healthy, with strong seasonal peaks before Christmas.
 
-**Complication:** A share of gross revenue never reaches the bottom line. It leaks through sales below list price, explicit discounts, cancellations and returns, and third-party fees. Two VAT increases (January 2010 and January 2011) added pressure on consumer prices. Management cannot see how large each leak is, where it comes from, or which leaks can be recovered. *[To confirm in Phase 4: size and trend of leakage over time.]*
+**Complication:** A share of gross revenue never reaches the bottom line. It leaks through sales below list price, explicit discounts, cancellations and returns, and third-party fees. Two VAT increases (January 2010 and January 2011) added pressure on consumer prices. Management cannot see how large each leak is, where it comes from, or which leaks can be recovered.
 
 **Question:** How much revenue does the client lose between list price and pocket price, which customers, products and economic conditions drive that loss, and which three actions would recover the most margin?
 
@@ -28,9 +28,8 @@ The analysis is built as a **reusable revenue-leakage engine**: any retailer who
 |---|---|---|
 | Leakage engine | Any retailer, mapped to a standard data contract | Price waterfall and leakage by type, customer and product, all as SQL marts |
 | Client case | UK Online Retail II (transaction level) | Diagnosis, price elasticity, UK VAT natural experiments, return-risk model, recommendations |
-| Saudi market module | SAMA weekly POS spending, GASTAT CPI (sector level) | Sector-level response to the 2020 VAT shock and a price-shock playbook for KSA retailers |
 
-The engine diagnoses, the client case proves it on real transactions, and the Saudi module adapts the recommendations to KSA market conditions. Saudi findings are not used to make claims about the UK client, and the two VAT events are compared on direction only.
+The engine diagnoses; the client case proves it on real transactions.
 
 ---
 
@@ -42,7 +41,6 @@ The engine diagnoses, the client case proves it on real transactions, and the Sa
 | Commercial / Pricing Director | Which products can take a price rise? Who receives discounts? | Price changes and discount approval rules |
 | Marketing / CRM Lead | Which customers should we retain, and which promotions pay off? | Loyalty targeting and promotion budget |
 | Operations / Customer Service | What drives cancellations and returns? | Order checks and flagging high-risk orders |
-| KSA retail leadership (market module) | How will a VAT or price shock change demand by sector? | Promotion timing and pricing around tax or price changes |
 
 ---
 
@@ -86,7 +84,6 @@ Contribution margin
 | H3 | Price sensitivity differs by category, and at least one high-volume category is price-inelastic (elasticity between 0 and −1) | Log-log regression of quantity on price by category, with month controls | 5 | Targeted price increases on inelastic categories |
 | H4 | Customers whose first order was heavily discounted have lower 6-month retention than those who paid near list price | Cohort retention split by first-order price realization | 5 | Limit discounts used to acquire customers; redirect to loyalty offers |
 | H5 | The January 2011 UK VAT rise reduced volume more among retail-like customers than wholesale-like customers (who can reclaim VAT), with purchases pulled forward into December 2010 | Event study and difference-in-differences, wholesale-like customers as the control group | 6 | Timing of price changes and promotions around tax changes |
-| H6 | The 2020 Saudi VAT rise caused a spending pull-forward in June 2020 and a larger post-rise drop in discretionary sectors than in food | Event study on SAMA weekly POS data by sector, benchmarked against the same weeks in 2019 | 6 | KSA price-shock playbook: which sectors to protect with promotions |
 
 ---
 
@@ -108,13 +105,12 @@ Contribution margin
 
 **In scope**
 - Leakage diagnosis, customer segmentation, price elasticity and VAT event studies on the UK client data
-- Sector-level VAT-shock analysis on Saudi macro data
 - A reusable SQL engine, a pricing and promotion simulator, and an A/B test design for the top recommendation
 
 **Out of scope**
 - True product costs (not in the data)
 - Inventory, logistics and supply-chain costs
-- Applying Saudi findings to the UK client, or UK findings to Saudi consumers, beyond direction
+- Saudi market analysis (noted as future work)
 
 **Assumptions**
 - COGS is assumed at **60% of list revenue**, with sensitivity from 50% to 70%, because the data has no cost column
@@ -123,7 +119,7 @@ Contribution margin
 - All UK figures are in GBP; the period is December 2009 – December 2011
 
 **Known risks to validity**
-- **COVID-19:** the Saudi VAT rise came just after the 2020 lockdown ended, so its effect is mixed with reopening. This is mitigated by comparing against 2019 and across sectors.
 - **Short pre-period:** the January 2010 VAT change has only one month of data before it, so H5 focuses on January 2011.
 - **January seasonality:** post-Christmas demand drops every year. The wholesale-versus-retail comparison is designed to separate the VAT effect from it.
 - **VAT treatment of prices:** whether listed prices include VAT is unknown and will be checked in EDA.
+- **Missing customer IDs:** 22.8% of invoice lines have no customer ID. Customer-level analyses (H1, H4, H5) cover the remaining ~77%; leakage totals use all lines.
