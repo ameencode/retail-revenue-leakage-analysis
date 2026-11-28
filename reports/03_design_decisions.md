@@ -31,3 +31,5 @@ Key choices made in this project, the reasons behind them, and their trade-offs.
 - **How did I define wholesale vs retail?** Order sizes had a single peak, so a cut-off line would have been arbitrary. Instead I found that anonymous invoices behave like retail (4× fewer units, higher price per unit) and used them as the retail group.
 
 - **Implementation note:** a `%` in a SQL label broke the query, because the database driver treats `%` as a placeholder. Wrapping the SQL in SQLAlchemy's `text()` in my query helper fixed it everywhere.
+
+- **Why did H4's answer flip after adding controls?** The raw data said discounted customers retain better. But large first orders get volume discounts *and* large buyers reorder more, and acquisition timing differed too. Comparing like with like (same first-order size, same acquisition quarter) reversed the result. I checked that the conclusion held across four ways of controlling for size before accepting it.
