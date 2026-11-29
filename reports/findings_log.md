@@ -35,3 +35,9 @@
 - Revenue vs profit: at elasticity ≈ −1.6, a 10% price rise raises contribution margin if COGS > ~39% of price (≈ +7% at assumed 60% COGS); depends on unknown true costs → simulator slider
 - Product categories built in SQL from description keywords (int_product_category): 4,757 products, "Other" = 25% of list revenue
 - H4 SUPPORTED (robust): raw data shows the opposite (heavy-discount starters 62.0% vs near-list 59.7% retained), confounded by size (heavy discounts 2× more common in largest first orders; large buyers retain ~70% vs ~52%) and acquisition timing (heavier 2010 discounting; left-censored early cohorts). Controlling for first-order size + acquisition quarter: heavy discount OR 0.72 (CI 0.59–0.89, p = 0.002), ≈ 8pp lower 6-month retention. Stable across 4 size controls (OR 0.72–0.73). Moderate discount not significant (OR 0.87, p = 0.078)
+
+## Phase 6 (experimentation)
+- H5 NOT SUPPORTED: after VAT rise, retail fell LESS than wholesale (−36.4% vs −51.1%; DiD +14.8pp; log DiD +52%, p = 0.157). Pull-forward DiD +62.3pp (log +189%, p = 0.007) but explained by seasonality: retail spikes in early Nov (gift shopping), wholesale declines from Oct. Parallel trends violated, so DiD cannot isolate VAT
+- Seasonal calendars differ by customer type: retail peaks Nov–Dec, wholesale stocks up Sep–Nov
+- A/B test 1 (acquisition discount cap, from H4): NOT FEASIBLE — 137 new customers/month, 37 eligible; detecting an 8pp retention uplift needs 1,082 customers ≈ 29 months enrolment + 6 months follow-up
+- A/B test 2 (discount approval on existing accounts, from H1): FEASIBLE NOW — 1,326 eligible accounts (mean realization 0.879, SD 0.08); 2pp MDE needs 504; randomize all 1,326 → MDE ≈ 1.2pp; 3-month test
