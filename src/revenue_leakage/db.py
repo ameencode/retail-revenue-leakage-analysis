@@ -2,11 +2,11 @@
 
 from pathlib import Path
 
+import pandas as pd
 from sqlalchemy import create_engine, text
 
 from revenue_leakage.config import DATABASE_URL
 
-import pandas as pd
 
 def get_engine():
     """Return a SQLAlchemy engine connected to the project database."""
@@ -14,12 +14,16 @@ def get_engine():
 
 
 def run_sql_file(path):
-    """Read a .sql file and run it against the database."""
+    """Read a .sql file and run it against the database, exactly as written."""
     sql = Path(path).read_text(encoding="utf-8")
-    engine = get_engine()
-    # engine.begin() opens a transaction: if anything fails, nothing is saved
-    with engine.begin() as connection:
-        connection.exec_driver_sql(sql)
+    connection = get_engine().raw_connection()
+    try:
+        cursor = connection.cursor()
+        cursor.execute(sql)
+        cursor.close()
+        connection.commit()
+    finally:
+        connection.close()
     print(f"Ran {Path(path).name}")
 
 def query(sql):
