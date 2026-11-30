@@ -7,6 +7,7 @@ import os
 import re
 import sys
 
+from playwright.sync_api import Error as PlaywrightError
 from playwright.sync_api import sync_playwright
 
 APP_URL = os.environ.get("APP_URL", "https://retail-revenue-analysis.streamlit.app/")
@@ -20,7 +21,7 @@ def app_is_running(page):
         try:
             if frame.get_by_text(APP_TITLE).count() > 0:
                 return True
-        except Exception:
+        except PlaywrightError:  # a frame can detach while the page loads:
             continue
     return False
 
