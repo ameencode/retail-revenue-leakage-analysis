@@ -6,8 +6,8 @@ Exits with code 1 if the app doesn't come up, so the GitHub Actions run fails an
 import os
 import re
 import sys
-
 from pathlib import Path
+
 from playwright.sync_api import Error as PlaywrightError
 from playwright.sync_api import sync_playwright
 
