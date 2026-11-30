@@ -52,7 +52,7 @@ Action 1 can be proven with a **3-month randomized test** on 1,326 existing acco
 ### 2. Reduce clearance losses
 **Owner:** Head of Operations / Buying | **Impact:** £100k–£170k a year | **Timing:** next buying cycle
 
-- Clearance orders sell thousands of units at 2–10% of list price; one invoice alone (August 2010) cost about £225k.
+- Clearance orders sell thousands of units at 2–10% of list price. One customer's clearance orders cost about £225k in leakage; a single invoice in August 2010 accounted for at least £186k.
 - Identify slow-moving lines earlier and buy less of them, so less stock needs clearing.
 - Set a **floor price** for clearance sales and approve any clearance order above a set value.
 - **Risk:** holding unsold stock for longer. **Mitigation:** compare the clearance price with storage and write-off costs before setting the floor.
